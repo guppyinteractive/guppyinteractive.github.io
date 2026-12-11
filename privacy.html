@@ -16,12 +16,12 @@
 
     <p class="meta">
       <strong>Effective date:</strong> 2026-05-23<br>
-      <strong>Last updated:</strong> 2026-09-30
+      <strong>Last updated:</strong> 2026-11-14
     </p>
 
     <p>IFMachine is an Android app for playing interactive-fiction games (Z-machine and Glulx story files) published by Guppy Interactive LLC ("we", "us"). This policy explains, in plain language, what data the app touches and what it does with it.</p>
 
-    <p>The short version: <strong>IFMachine contains no advertising, marketing, or behavioural-analytics SDKs.</strong> The app uses Sentry for crash and error reporting, always-on, so we can diagnose issues you encounter. It also sends short gameplay-diagnostic reports recording how the app worked out the way to map a game, but only for games you agree to when it asks. What Sentry receives, of both kinds, is described in §5. Otherwise, the app stores your game progress and settings on your device, optionally syncs your per-story content (saves, transcripts, maps, and game-managed sidecar files) to your own Google Drive if you turn that on, and contacts the Interactive Fiction Database (IFDB) only when you explicitly search for a game, view cover art, or download a story file. Reading aloud uses on-device voices unless you accept the separate disclosure for online voices described in §7.</p>
+    <p>The short version: <strong>IFMachine contains no advertising, marketing, or behavioural-analytics SDKs.</strong> The app uses Sentry for crash and error reporting, always-on, so we can diagnose issues you encounter. It also sends short gameplay-diagnostic reports recording how the app worked out the way to map a game, but only for games you agree to when it asks. What Sentry receives, of both kinds, is described in §5. Otherwise, the app stores your game progress, journal notes, and settings on your device, and Android's own backup copies most of them to your Google account when backup is turned on in your device's settings (§2). The app optionally syncs your per-story content (saves, transcripts, maps, journal notes, and game-managed sidecar files) to your own Google Drive if you turn that on, and contacts the Interactive Fiction Database (IFDB) only when you explicitly search for a game, view cover art, or download a story file. Reading aloud uses on-device voices unless you accept the separate disclosure for online voices described in §7.</p>
 
     <p>If you want the long version, read on.</p>
 
@@ -41,25 +41,42 @@
 
     <p>Note that Android itself also collects basic crash and ANR (application-not-responding) telemetry for apps installed via Google Play; that data goes to Google as part of the Play platform under Google's own privacy terms, not under this policy.</p>
 
-    <p>The situations in which information <em>does</em> leave your device are described in §3 (optional Google Drive sync of your per-story content), §4 (optional IFDB lookups), §5 (Sentry crash reporting, always-on, and gameplay-diagnostic map-learning reports, only for games you agree to), §6 (problem reports you choose to send), and §7 (optional online voices for reading aloud). §3, §4, and §7 are off by default and require an explicit action by you; §6 happens only when you press Send on a report whose full contents are shown to you first, and the map-learning report only for a game you have said yes to. Section 2 lists what the app stores <strong>locally on your device</strong> — including the Google account name once you connect Drive sync, which is kept on-device so the Settings screen can show you which account is linked.</p>
+    <p>The situations in which information <em>does</em> leave your device are described in §2 (Android's own backup to your Google account, and the transfer to a new phone when you copy your data across), §3 (optional Google Drive sync of your per-story content), §4 (optional IFDB lookups), §5 (Sentry crash reporting, always-on, and gameplay-diagnostic map-learning reports, only for games you agree to), §6 (problem reports you choose to send), and §7 (optional online voices for reading aloud). §3, §4, and §7 are off by default and require an explicit action by you; §6 happens only when you press Send on a report whose full contents are shown to you first, and the map-learning report only for a game you have said yes to. Android backup follows the backup setting on your device, which is Android's rather than IFMachine's. Section 2 lists what the app stores <strong>locally on your device</strong> — including the Google account name once you connect Drive sync, which is kept on-device so the Settings screen can show you which account is linked.</p>
 
     <h2>2. What is stored on your device</h2>
 
-    <p>IFMachine stores the following on your device only (in the app's private storage area, not accessible to other apps):</p>
+    <p>IFMachine stores the following on your device, in the app's private storage area, which other apps cannot read. Android's own backup copies part of it to your Google account, as described at the end of this section.</p>
 
     <ul>
       <li><strong>Game files</strong> you import or download (<code>.z3</code>–<code>.z8</code>, <code>.ulx</code>, <code>.zblorb</code>, etc.)</li>
       <li><strong>Save files and autosaves</strong> generated as you play</li>
-      <li><strong>Library metadata</strong> — title, author, IFID identifier, import date, and the path to any cover art you selected</li>
+      <li><strong>Library metadata</strong> — for each game, its title, author, and file name, the identifiers read from the story file, when you last played and saved it, the settings you chose for it (such as theme and map style), the IFDB identifier of a game you downloaded through the in-app browser, and the path to any cover art you selected</li>
+      <li><strong>Journal notes</strong> — the notes you write in a game's journal, with when each was written and last changed and, for a note you linked to a room on the map, that room's name. Notes are free text, so they hold whatever you type into them. A game's journal is kept when you clear that game's saves, and deleted from your device when you remove the game with "Also delete saves and journal notes" ticked. A note you delete leaves behind only its identifier and timestamps, so that a copy of the journal on another device cannot bring it back.</li>
       <li><strong>Cover art images</strong> you select (either from Blorb resources embedded in the game file, or from IFDB via the cover-art picker)</li>
-      <li><strong>App settings</strong> — theme, font, map style, navigation panel position, etc.</li>
+      <li><strong>App settings</strong> — theme, font, map style, navigation panel position, custom navigation keys, etc.</li>
+      <li><strong>Your hidden-story list and map-learning answers</strong> — the IFDB stories you have hidden from search results and suggestions, and the yes or no you gave for each game when asked about map-learning reports (§5)</li>
       <li><strong>A debug log</strong> (<code>ifminput.log</code>) — diagnostic markers and unimplemented opcode traces used for development. The log records game text shown to you and the commands you type into games. Because game commands are free-form text, the log can contain any personal information you happen to type into a game (for example a name, an email address, or a password-like string). The log stays in the app's private storage and never leaves your device unless you include it in a problem report you choose to send or share (§6). To remove the log, uninstall the app or clear app data in Android Settings.</li>
-      <li><strong>An install identifier (UUID)</strong> — a random identifier generated once when you first install the app. It is used inside save files to distinguish your devices when resolving cloud sync conflicts. It is not tied to your name, account, or any external identity.</li>
+      <li><strong>An install identifier (UUID)</strong> — a random identifier generated once when you first install the app. It is used inside save files to distinguish your devices when resolving cloud sync conflicts. It is not tied to your name, account, or any external identity. Because it is written inside your save files, it goes wherever they go: to your Drive with sync (§3), and into Android backup (below).</li>
       <li><strong>Connected Google account name</strong> — <em>only if you enable Drive sync in Settings</em> — the Google account name (usually an email address) of the account you signed in with. It is stored locally so the Settings screen can display which account is currently connected. It is never sent to any server we operate; see §3 for how it is used by Google's own Drive authentication flow.</li>
       <li><strong>Age-screen date of birth</strong> — <em>only if you open the IFDB browser</em> — the date of birth you enter at the age screen, plus a flag recording that you passed it. Stored locally and never transmitted; kept so you are not re-prompted and so the catalogue unlocks on its own once you turn 18. Used only to keep under-18 users out of the IFDB catalogue (see §9).</li>
     </ul>
 
-    <p>This data lives in the app's private storage and is removed when you uninstall the app.</p>
+    <p>Uninstalling the app removes all of this from your device. A copy made by Android backup is held in your Google account separately, as described next.</p>
+
+    <p><strong>Android backup.</strong> Android has a backup service of its own, and IFMachine takes part in it. When backup is turned on in your device's settings, Android copies the following to backup storage in your Google account, usually about once a day while the device is idle:</p>
+
+    <ul>
+      <li>Your save files and autosaves, together with the transcripts, maps, and game-managed sidecar files kept with them (§3 describes these)</li>
+      <li>Your journal notes</li>
+      <li>Your library metadata</li>
+      <li>Your app settings, hidden-story list, and map-learning answers</li>
+    </ul>
+
+    <p>Game files and cover art are left out of this copy, and after a restore you download them again. The connected Google account and Drive folder are left out too, so after a restore you connect Drive sync again.</p>
+
+    <p>Android restores the copy when you install IFMachine on a device signed in to the same Google account, for example when you set up a new phone. The backup is made by Android and kept by Google, which handles it under Google's own privacy policy. We cannot access it. On Android 9 and later, when your device has a screen lock, Android encrypts the backup end to end with that PIN, pattern, or password. IFMachine has no switch of its own for this. To stop it, turn off backup in your device's settings (on many phones, Settings → Google → Backup). Google deletes the existing backup when you do, and also erases it if the device goes unused for 57 days.</p>
+
+    <p><strong>Moving to a new phone.</strong> When you set up a new phone by copying your data across from the old one, over a cable or a direct wireless connection, Android carries the same data from one device to the other. When the old phone runs Android 12 or later, the transfer also carries your game files, cover art, the connected Google account name, the Drive folder, and the install identifier, so IFMachine on the new phone carries on as the same install and remembers which account and folder Drive sync used. If that Google account is not signed in on the new phone, or has not given IFMachine access there, you connect Drive sync again from Settings.</p>
 
     <h2>3. Cloud sync with Google Drive (optional)</h2>
 
@@ -70,9 +87,10 @@
       <li><strong>Transcripts</strong> — text logs of game output and the commands you typed, for games that turn transcripting on</li>
       <li><strong>Maps</strong> — the auto-generated exploration map the app builds as you visit rooms</li>
       <li><strong>Game-managed sidecar files</strong> — files certain games write directly to disk (for example, Kerkerkruip's <code>storage</code> folder, Counterfeit Monkey's startup-data file). These contain game-specific state and may include any text you typed that the game chose to record.</li>
+      <li><strong>Journal notes</strong> — the notes you write in that game's journal, as listed in §2, uploaded as a file of their own beside the game's other synced content</li>
     </ul>
 
-    <p>Because game commands are free-form text, any of the above can contain personal information if you type it into a game. We do not inspect or filter the content.</p>
+    <p>Because game commands are free-form text, and journal notes hold whatever you write, any of the above can contain personal information. We do not inspect or filter the content.</p>
 
     <p>To make sync work:</p>
 
@@ -82,12 +100,12 @@
       <li>The following are <strong>not</strong> uploaded: your library metadata, app settings and preferences, or cover art images.</li>
       <li>Your install identifier is embedded inside each save file's metadata chunk to detect conflicts between devices. It stays in the save file if the save is uploaded.</li>
       <li>The Google account email address you signed in with is shown in IFMachine's Settings screen so you know which account is connected. It is stored locally on your device and sent only to Google's own servers as part of the standard OAuth flow.</li>
-      <li>You can turn sync off, change folders, or sign out of Drive at any time from Settings. Files already uploaded remain in your Drive until you delete them yourself.</li>
+      <li>You can turn sync off, change folders, or sign out of Drive at any time from Settings. Files already uploaded remain in your Drive until you delete them yourself, and that includes a game's saves and journal notes when you remove the game from your library.</li>
     </ul>
 
     <p>We do not run any servers that receive this content. Files go directly between your device and your own Google Drive.</p>
 
-    <p><strong>How the transfer is secured:</strong> all network connections to Google Drive use HTTPS (TLS). Sign-in is handled by Google's official Android libraries and the system account picker; IFMachine never sees your Google password. The OAuth credential the app holds afterwards is limited to the <code>drive.file</code> scope (it can only touch files the app itself created) and is managed by the Android <code>AccountManager</code>. Locally, all of the files listed in §2 — including any not-yet-uploaded saves, transcripts, maps, and sidecars — live in the app's private storage area, which other apps on the device cannot read.</p>
+    <p><strong>How the transfer is secured:</strong> all network connections to Google Drive use HTTPS (TLS). Sign-in is handled by Google's official Android libraries and the system account picker; IFMachine never sees your Google password. The OAuth credential the app holds afterwards is limited to the <code>drive.file</code> scope (it can only touch files the app itself created) and is managed by the Android <code>AccountManager</code>. Locally, all of the files listed in §2 — including any not-yet-uploaded saves, transcripts, maps, journal notes, and sidecars — live in the app's private storage area, which other apps on the device cannot read.</p>
 
     <h2>4. IFDB integration (optional)</h2>
 
@@ -202,7 +220,8 @@
     <p>The third parties that receive information from your use of IFMachine are:</p>
 
     <ul>
-      <li><strong>Google</strong>, when you enable Drive sync (the per-story content listed in §3 — saves, transcripts, maps, and game-managed sidecar files — uploaded to your own Drive) or when you sign in to a Google account through the system account picker. The synced files live in your own Google Drive, under your control; we do not see them. Drive sync is off by default and requires you to enable it.</li>
+      <li><strong>Google</strong>, when you enable Drive sync (the per-story content listed in §3 — saves, transcripts, maps, journal notes, and game-managed sidecar files — uploaded to your own Drive) or when you sign in to a Google account through the system account picker. The synced files live in your own Google Drive, under your control; we do not see them. Drive sync is off by default and requires you to enable it.</li>
+      <li><strong>Google</strong>, through Android's own backup service, when backup is turned on in your device's settings. It receives the data listed under "Android backup" in §2 and keeps it in backup storage in your Google account, where we cannot access it.</li>
       <li><strong>IFDB / IFArchive</strong>, when you explicitly search for a game, view cover art, or download a story file (request contents listed in §4). These are read-only requests; we do not see them.</li>
       <li><strong>Sentry</strong> (<a href="https://sentry.io">sentry.io</a>, US region), on two triggers: when the app crashes, hits an unhandled error, or finds Google Drive sync stalled, and when the app has worked out how to map a game and sends the gameplay-diagnostic report described in §5. Sentry acts as a data processor on our behalf: we read the crash reports it collects in order to diagnose and fix bugs, and the map-learning reports in order to build maps for more games into later versions of the app. The data Sentry receives, of both kinds, is listed in §5. We do not combine either with any other information about you.</li>
       <li><strong>Discord</strong> (<a href="https://discord.com">discord.com</a>), only when you explicitly send a problem report (§6). The report is posted to a channel in our community Discord server that is visible to the team and to other members of that server, so the report is shared with those members, not only with us. Discord, Inc. transmits and stores the message under its own privacy policy. The report's contents are listed in §6 and shown to you before sending.</li>
@@ -215,8 +234,9 @@
       <li><strong>Crash reporting</strong>: always-on, with no in-app toggle (see §5). To stop sending crash data to Sentry, uninstall the app.</li>
       <li><strong>Map-learning reports</strong>: sent only for games you agree to. The app asks once per game, naming that game, and if you say no it does not ask about that game again (see §5).</li>
       <li><strong>Problem reports</strong>: entirely optional. Nothing is sent unless you press Send (or pick a share destination), and the report's full contents are shown on screen first (§6). To request deletion of a report you already sent, contact us (§13).</li>
-      <li><strong>Stop using cloud sync</strong>: turn it off in Settings. Files already uploaded (saves, transcripts, maps, sidecars) remain in your Drive until you delete them.</li>
-      <li><strong>Delete your data</strong>: uninstalling IFMachine removes all locally stored data (game files, saves and autosaves, transcripts, maps, game-managed sidecars, library metadata, cover art, debug log, settings, and the age-screen date of birth). To delete cloud-synced content, delete the synced folder in your Google Drive. Crash and map-learning data already sent to Sentry cannot be individually deleted on request (see §5); it auto-expires after 90 days.</li>
+      <li><strong>Stop using cloud sync</strong>: turn it off in Settings. Files already uploaded (saves, transcripts, maps, journal notes, sidecars) remain in your Drive until you delete them.</li>
+      <li><strong>Android backup</strong>: controlled by the backup setting on your device, not by IFMachine. Turning that setting off stops the copying and deletes the existing backup (§2).</li>
+      <li><strong>Delete your data</strong>: uninstalling IFMachine removes all locally stored data (game files, saves and autosaves, transcripts, maps, journal notes, game-managed sidecars, library metadata, cover art, debug log, settings, and the age-screen date of birth). A copy made by Android backup stays in your Google account until you turn backup off or Google erases it (§2). To delete cloud-synced content, delete the synced folder in your Google Drive. Crash and map-learning data already sent to Sentry cannot be individually deleted on request (see §5); it auto-expires after 90 days.</li>
       <li><strong>Online read-aloud voices</strong>: off until you accept the disclosure described in §7. Revoke it in Settings and read-aloud goes back to on-device voices only, so the text being read stops leaving your device.</li>
       <li><strong>Use the app without an account</strong>: cloud sync is opt-in. You can use every feature of IFMachine without signing in to Google.</li>
     </ul>
